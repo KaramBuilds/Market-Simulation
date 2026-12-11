@@ -1,6 +1,6 @@
 # Optimal Delivery Hell: Dynamic Buffer and Surge Pricing Strategies Under Stochastic Food Delivery Delays
 
-[![DOI](https://doi.org/10.5281/zenodo.25081172)](https://doi.org/10.5281/zenodo.25081172)
+[![DOI](https://doi.org/10.5281/zenodo.25081172)
 [![License: CC BY 4.0](https://shields.io)](https://creativecommons.org)
 
 A Monte Carlo simulation framework evaluating how food delivery platforms can escape **Optimal Delivery Hell**—balancing late-delivery penalties against customer cancellation elasticity under stochastic traffic noise and weather shocks.
