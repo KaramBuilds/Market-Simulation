@@ -1,7 +1,7 @@
 # Optimal Delivery Hell: Dynamic Buffer and Surge Pricing Strategies Under Stochastic Food Delivery Delays
 
-[![DOI](https://doi.org/10.5281/zenodo.25081172)
-[![License: CC BY 4.0](https://shields.io)](https://creativecommons.org)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25081172.svg)](https://doi.org/10.5281/zenodo.25081172)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A Monte Carlo simulation framework evaluating how food delivery platforms can escape **Optimal Delivery Hell**—balancing late-delivery penalties against customer cancellation elasticity under stochastic traffic noise and weather shocks.
 
@@ -34,8 +34,18 @@ Across storm probabilities ranging from `0%` to `30%`, calibrated dynamic buffer
 ## Methodology
 
 - **Baseline ETA Model:** Trains a Multiple Linear Regression model (`R² = 0.40`) on clear-weather trips (`<= 30 km`) from the Kaggle Food Delivery Dataset using Haversine distance, traffic density score, rider age, rider ratings, and batch size (`multiple_deliveries`).
-- **Stochastic Delay Simulation:** Models actual delivery time as $T_{\text{actual}} = \hat{T}_{\text{base}} + \epsilon + J \cdot S$, combining everyday residual noise $\epsilon \sim \mathcal{N}(0, \sigma_{\text{res}}^2)$ with Bernoulli storm shocks $J \sim \text{Bernoulli}(p_{\text{shock}})$ and jump delays $S \sim \mathcal{N}(18.0, 5.0^2)$.
-- **Customer Cancellation Model:** Models abandonment probability as $P_{\text{cancel}} = \min(0.015B + 0.008F, 1.0)$ as a function of promised buffer minutes $B$ and surge fee $F$ (INR).
+
+- **Stochastic Delay Simulation:** Models actual delivery time as:
+
+  $$T_{\text{actual}} = \hat{T}_{\text{base}} + \epsilon + J \cdot S$$
+
+  Combining everyday residual noise $\epsilon \sim \mathcal{N}(0, \sigma_{\text{res}}^2)$ with Bernoulli storm shocks $J \sim \text{Bernoulli}(p_{\text{shock}})$ and jump delays $S \sim \mathcal{N}(18.0, 5.0^2)$.
+
+- **Customer Cancellation Model:** Models abandonment probability as:
+
+  $$P_{\text{cancel}} = \min(0.015B + 0.008F, 1.0)$$
+
+  As a function of promised buffer minutes `B` and surge fee `F` (INR).
 
 ## Getting Started
 
@@ -45,42 +55,3 @@ Install Python 3.8+ and the required dependencies:
 
 ```bash
 pip install kagglehub numpy pandas scikit-learn matplotlib
-```
-
-### Running the Simulation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com
-   cd Market-Simulation
-   ```
-
-2. Run the simulation script (automatically downloads the Kaggle dataset via `kagglehub` and prints sensitivity tables and policy benchmarks):
-   ```bash
-   python main.py
-   ```
-
-## How to Cite
-
-If you use this code or research in your work, please cite the Zenodo archive:
-
-> Banerjee, K. (2026). *Optimal Delivery Hell: Dynamic Buffer and Surge Pricing Strategies Under Stochastic Food Delivery Delays* (Version v1.0). Zenodo. https://doi.org
-
-### BibTeX
-```bibtex
-@misc{banerjee_2026_25081172,
-  author       = {Banerjee, Karam},
-  title        = {Optimal Delivery Hell: Dynamic Buffer and Surge Pricing Strategies Under Stochastic Food Delivery Delays},
-  month        = dec,
-  year         = 2026,
-  publisher    = {Zenodo},
-  version      = {v1.0},
-  doi          = {10.5281/zenodo.25081172},
-  url          = {https://doi.org}
-}
-```
-
-## License
-
-This project is licensed under the [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org) license.
-
